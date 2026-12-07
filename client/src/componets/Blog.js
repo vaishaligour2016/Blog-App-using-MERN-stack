@@ -25,8 +25,10 @@ const Blogs = ({ title, desc, img, user, isUser, id }) => {
     const res = await axios
       .delete(`${config.BASE_URL}/api/blogs/${id}`)
       .catch((err) => console.log(err));
-    const data = await res.data;
-    return data;
+      if(res && res.data) {
+        const data = await res.data;
+        return data;
+      }
   };
   const handleDelete = () => {
     deleteRequest()
@@ -38,7 +40,6 @@ const Blogs = ({ title, desc, img, user, isUser, id }) => {
       {" "}
       <Card
         sx={{
-          width: "40%",
           margin: "auto",
           mt: 2,
           padding: 2,

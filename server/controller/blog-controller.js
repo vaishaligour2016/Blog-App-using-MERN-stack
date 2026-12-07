@@ -27,7 +27,6 @@ const addBlog = async (req, res, next) => {
     }
 
     const blog = new Blog({ title, desc, img, user, date: currentDate });
-
     const session = await mongoose.startSession();
     session.startTransaction();
     await blog.save({ session });

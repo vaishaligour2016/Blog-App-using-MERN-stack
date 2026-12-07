@@ -25,12 +25,14 @@ const BlogDetail = () => {
   const fetchDetails = useCallback(async () => {
     try {
       const res = await axios.get(`${config.BASE_URL}/api/blogs/${id}`);
-      const data = res.data;
-      setBlog(data.blog);
-      setInputs({
-        title: data.blog.title || "",
-        description: data.blog.description || "",
-      });
+      if (res && res.data) {
+        const data = await res.data;
+        setBlog(data.blog);
+        setInputs({
+          title: data.blog.title || "",
+          description: data.blog.description || "",
+        });
+      }
     } catch (err) {
       console.error("Failed to fetch blog details:", err);
     }
@@ -46,7 +48,10 @@ const BlogDetail = () => {
         title: inputs.title,
         description: inputs.description,
       });
-      return res.data;
+      if(res && res.data){
+        return res.data;
+      }
+     
     } catch (err) {
       console.error("Failed to update blog:", err);
     }

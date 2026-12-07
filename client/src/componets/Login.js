@@ -37,24 +37,27 @@ const Login = () => {
         password: inputs.password,
       })
       .catch((err) => console.log(err));
-
-    const data = await res.data;
-    console.log("return");
-    console.log(data);
-    return data;
+      debugger
+    if (res && res.data) {
+      const data = await res.data;
+      console.log("return");
+      console.log(data);
+      return data;
+    }
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
     console.log(inputs);
+    debugger
     if (isSignup) {
       sendRequest("signup")
-        .then((data) => localStorage.setItem("userId", data.user._id))
+        .then((data) => console.log("efefefefefefef-----", data))
         .then(() => dispath(authActions.login()))
         .then(() => naviagte("/blogs"));
     } else {
       sendRequest()
-        .then((data) => localStorage.setItem("userId", data.user._id))
+        .then((data) => localStorage.setItem("userId", data.data.user._id))
         .then(() => dispath(authActions.login()))
         .then(() => naviagte("/blogs"));
     }
