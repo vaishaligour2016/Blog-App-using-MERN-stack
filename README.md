@@ -40,13 +40,16 @@ cd server && npm install
 cd ../client && npm install
 ```
 
-4. Make a .env file in the server and copy the following line:
+4. Configure MongoDB as a single-node replica set, which is required for blog creation transactions. Start MongoDB with `--replSet rs0` (keep your existing `--dbpath` and other options), then initialize the replica set once:
 ```bash
-MONGO_URI = mongodb://127.0.0.1:27017/BlogApp
+mongosh --eval 'rs.initiate()'
 ```
 
-
-5. Configure the database connection in the backend. You can use MongoDB Atlas or a local MongoDB server.
+5. Make a `.env` file in the server and add the replica set connection string:
+```bash
+MONGO_URI=mongodb://127.0.0.1:27017/BlogApp?replicaSet=rs0
+```
+MongoDB Atlas deployments that support transactions can also be used.
 
 6. Start the backend server:
 
@@ -98,3 +101,8 @@ We would like to thank all contributors and the open-source community for their 
 Feel free to explore the codebase and start creating and sharing your blogs with the world! If you have any questions or need assistance, please don't hesitate to reach out.
 
 Happy blogging!
+
+
+<!-- Login details -->
+username: vaishali@gmail.com
+password:Test@123# Blog-app
